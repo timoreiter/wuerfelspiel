@@ -419,8 +419,221 @@
     *, *::before, *::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition:none !important; }
   }
   @media (max-width:360px) { .sheet td .n { font-size:27px; } .hero .dice-row svg { width:46px; } }
+/* ---------- Zahnrad und Design-Auswahl ---------- */
+  .hero { position:relative; }
+  .gear { position:absolute; top:-14px; right:-4px; width:40px; height:40px; padding:0; border-radius:50%; display:grid; place-items:center; color:#4a3a2a; background:linear-gradient(#f9f3e1, var(--sand)); border:2px solid #d8ceb0; box-shadow:0 3px 0 var(--sand-d); z-index:2; }
+  .gear svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .gear:active { transform:translateY(2px); box-shadow:0 1px 0 var(--sand-d); }
+  .tp { display:flex; align-items:center; gap:14px; text-align:left; min-width:0; }
+  .tpv { flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; }
+  .tpv b { display:block; width:26px; height:20px; border-radius:4px; }
+  .opts.one .opt .tp .v, .opts.one .opt .tp .p { display:block; }
+
+  /* =====================================================
+     Design "Clean" (schlicht, Apple-Look). Nur aktiv mit data-theme="clean".
+     ===================================================== */
+  html[data-theme="clean"] {
+    color-scheme:light;
+    --bg:#f2f2f7; --card:#ffffff; --label:#1c1c1e; --label2:#6c6c70; --sep:rgba(60,60,67,.16); --fill:rgba(120,120,128,.12);
+    --blue:#007aff; --green:#34c759; --red:#ff3b30; --orange:#ff9500;
+    --paper:var(--card); --paper-line:var(--sep); --ink:var(--label); --rule:transparent;
+    --brown:var(--label); --brown2:var(--label2); --sand:var(--fill); --sand-d:transparent;
+    --gold:var(--blue); --gold-d:var(--blue); --ivory:var(--label);
+    --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,"Helvetica Neue",sans-serif;
+    --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",sans-serif;
+    --pen:var(--ui);
+    background:var(--bg);
+  }
+  html[data-theme="clean"][data-scheme="dark"] {
+    color-scheme:dark; --bg:#000; --card:#1c1c1e; --label:#fff; --label2:#98989f; --sep:rgba(84,84,88,.6); --fill:rgba(120,120,128,.24); --blue:#0a84ff; --green:#30d158; --red:#ff453a; --orange:#ff9f0a; }
+  html[data-theme="clean"] body {font-family:var(--ui);color:var(--label);font-size:17px;-webkit-font-smoothing:antialiased}
+  html[data-theme="clean"] .matbg {background-color:var(--bg);background-image:none}
+  html[data-theme="clean"] .matn {display:none}
+  html[data-theme="clean"] .wood {font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.12;color:var(--label)}
+  html[data-theme="clean"] .wl {color:inherit;text-shadow:none;transform:none !important}
+  html[data-theme="clean"] .wl::after {display:none}
+  html[data-theme="clean"] h1.wood {font-size:40px}
+  html[data-theme="clean"] h2.wood {font-size:28px}
+  html[data-theme="clean"] h3.wood {font-size:20px}
+  html[data-theme="clean"] .sthead h2.wood {font-size:30px}
+  html[data-theme="clean"] .winin h2.wood {font-size:min(9vw,34px)}
+  html[data-theme="clean"] .logo .wood {font-size:22px}
+  html[data-theme="clean"] .logo svg {transform:none;width:26px}
+  html[data-theme="clean"] .hero p,
+html[data-theme="clean"] .wait,
+html[data-theme="clean"] .hint,
+html[data-theme="clean"] .note,
+html[data-theme="clean"] .recap,
+html[data-theme="clean"] .stfoot {color:var(--label2)}
+  html[data-theme="clean"] .hero .dice-row svg {filter:drop-shadow(0 3px 5px rgba(0,0,0,.12));width:48px}
+  html[data-theme="clean"] .code {font-family:var(--ui);font-weight:600;letter-spacing:2px;background:var(--fill);color:var(--label);border:0;box-shadow:none;border-radius:10px}
+  html[data-theme="clean"] .banner {border-radius:12px;box-shadow:none;font-weight:600}
+  html[data-theme="clean"] .back {color:var(--blue);font-weight:600}
+  html[data-theme="clean"] .err {color:var(--red)}
+  html[data-theme="clean"] .gear {background:var(--fill);color:var(--blue);border:0;box-shadow:none}
+  html[data-theme="clean"] .gear:active {transform:none;box-shadow:none;opacity:.6}
+  html[data-theme="clean"] .btn {font-family:var(--ui);font-weight:600;font-size:17px;letter-spacing:0;color:#fff;background:var(--blue);border-radius:14px;box-shadow:none;padding:15px 18px}
+  html[data-theme="clean"] .btn:active {transform:scale(.98);opacity:.85;box-shadow:none}
+  html[data-theme="clean"] .btn:disabled {background:var(--fill);color:var(--label2);box-shadow:none}
+  html[data-theme="clean"] .btn.ghost,
+html[data-theme="clean"] .btn.paper {background:var(--fill);color:var(--blue);border:0;box-shadow:none;font-size:17px;font-weight:600;padding:14px 16px}
+  html[data-theme="clean"] .btn.ghost:active,
+html[data-theme="clean"] .btn.paper:active {transform:scale(.98);opacity:.7;box-shadow:none;background:var(--fill)}
+  html[data-theme="clean"] .btn.paper svg {stroke-width:2.2}
+  html[data-theme="clean"] .statbtn,
+html[data-theme="clean"] .sthead button {background:var(--fill);color:var(--blue);border:0;box-shadow:none;font-family:var(--ui);font-weight:600}
+  html[data-theme="clean"] .slip,
+html[data-theme="clean"] .ticket,
+html[data-theme="clean"] .pad,
+html[data-theme="clean"] .tile {background-color:var(--card);background-image:none;color:var(--label);border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.07);transform:none !important;clip-path:none}
+  html[data-theme="clean"] .slip::before,
+html[data-theme="clean"] .slip::after,
+html[data-theme="clean"] .ticket::before,
+html[data-theme="clean"] .ticket::after,
+html[data-theme="clean"] .tile::before,
+html[data-theme="clean"] .tile::after,
+html[data-theme="clean"] .pad::before,
+html[data-theme="clean"] .zb::before,
+html[data-theme="clean"] .zb::after,
+html[data-theme="clean"] #picker::before,
+html[data-theme="clean"] #picker::after,
+html[data-theme="clean"] .tape {display:none}
+  html[data-theme="clean"] .slip,
+html[data-theme="clean"] .ticket {padding:20px 18px 18px;margin-top:6px}
+  html[data-theme="clean"] .slip label,
+html[data-theme="clean"] .ticket label {font-size:14px;font-weight:600;color:var(--label2)}
+  html[data-theme="clean"] .slip input {font-family:var(--ui);font-weight:500;font-size:20px;color:var(--label);background:var(--fill);border:0;border-radius:12px;padding:13px 14px;margin-bottom:18px}
+  html[data-theme="clean"] .slip input:focus {box-shadow:0 0 0 2px var(--blue)}
+  html[data-theme="clean"] .slip label.sw.col {color:var(--label2);font-size:14px;font-weight:500}
+  html[data-theme="clean"] .ticket .big {font-family:var(--ui);font-weight:700;font-size:54px;letter-spacing:10px;color:var(--label);border-bottom:0;background:var(--fill);border-radius:14px;padding:12px 0 12px 10px;margin-bottom:18px}
+  html[data-theme="clean"] label.sw .tr {width:51px;height:31px;background:rgba(120,120,128,.32);box-shadow:none}
+  html[data-theme="clean"] label.sw .tr::after {top:2px;left:2px;width:27px;height:27px;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+  html[data-theme="clean"] label.sw input:checked + .tr {background:var(--green)}
+  html[data-theme="clean"] label.sw input:checked + .tr::after {transform:translateX(20px)}
+  html[data-theme="clean"] label.sw.dark {color:var(--label)}
+  html[data-theme="clean"] label.sw.dark .tr {background:rgba(120,120,128,.32)}
+  html[data-theme="clean"] label.sw.dark input:checked + .tr {background:var(--green)}
+  html[data-theme="clean"] .cork,
+html[data-theme="clean"] .stake,
+html[data-theme="clean"] .team,
+html[data-theme="clean"] .settle,
+html[data-theme="clean"] .vs,
+html[data-theme="clean"] .stempty,
+html[data-theme="clean"] .botbox,
+html[data-theme="clean"] .rm,
+html[data-theme="clean"] .rooms .none,
+html[data-theme="clean"] .total {--t:var(--label);--t2:var(--label2);color:var(--label);background-color:var(--card);background-image:none;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06)}
+  html[data-theme="clean"] .rm:active {transform:none;opacity:.6;box-shadow:none}
+  html[data-theme="clean"] .rm .cnt,
+html[data-theme="clean"] .rm .stk {font-family:var(--ui);font-weight:600;color:var(--label2)}
+  html[data-theme="clean"] .rm .stk {background:var(--fill);box-shadow:none}
+  html[data-theme="clean"] .rooms .none {font-size:17px;font-weight:500}
+  html[data-theme="clean"] .seat small,
+html[data-theme="clean"] .stline {color:var(--orange)}
+  html[data-theme="clean"] .seat.empty .tok {border:1.5px dashed var(--sep)}
+  html[data-theme="clean"] .tok {font-family:var(--ui);font-weight:700;box-shadow:none}
+  html[data-theme="clean"] .pl {background:var(--card);background-image:none;color:var(--label);border:1px solid var(--sep);box-shadow:none}
+  html[data-theme="clean"] .pl.on {border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:var(--card)}
+  html[data-theme="clean"] .pl span {font-family:var(--ui);font-weight:700}
+  html[data-theme="clean"] .pad .who {font-family:var(--ui);font-size:19px;font-weight:700}
+  html[data-theme="clean"] .pad .who small {color:var(--label2)}
+  html[data-theme="clean"] .sheet td,
+html[data-theme="clean"] .sheet th {border-left:1px solid var(--sep)}
+  html[data-theme="clean"] .sheet th:first-child,
+html[data-theme="clean"] .sheet td.lab {border-left:0}
+  html[data-theme="clean"] .sheet th {border-bottom:1px solid var(--sep)}
+  html[data-theme="clean"] .sheet th svg {stroke:var(--blue);stroke-width:2.2}
+  html[data-theme="clean"] .sheet th .s {font-family:var(--ui);font-size:20px;font-weight:700;color:var(--blue)}
+  html[data-theme="clean"] .sheet tr.r td {border-bottom:1px solid var(--sep)}
+  html[data-theme="clean"] .sheet tr.r.last td {border-bottom:1px solid var(--sep)}
+  html[data-theme="clean"] .sheet td.lab {font-family:var(--ui);font-weight:600;font-size:16px}
+  html[data-theme="clean"] .sheet td.lab svg {filter:none}
+  html[data-theme="clean"] .sheet td .n {font-family:var(--ui);font-weight:600;font-size:21px;color:var(--blue)}
+  html[data-theme="clean"] .sheet td .n.zero {color:var(--label2);opacity:1}
+  html[data-theme="clean"] .sheet td.avail {background:rgba(0,122,255,.07)}
+  html[data-theme="clean"] .sheet td.avail::after {inset:4px;border:1.5px solid rgba(0,122,255,.5);border-radius:8px}
+  html[data-theme="clean"] .sheet td.avail:active {background:rgba(0,122,255,.2)}
+  html[data-theme="clean"] .sheet tr.sub td {background:var(--fill)}
+  html[data-theme="clean"] .sheet tr.sub td.lab,
+html[data-theme="clean"] .sheet tr.sum td.lab {font-family:var(--ui);font-weight:600;font-size:13px;color:var(--label2)}
+  html[data-theme="clean"] .sheet tr.sub .n2 {font-family:var(--ui);font-weight:700;font-size:20px;color:var(--label)}
+  html[data-theme="clean"] .sheet tr.sub small {color:var(--label2)}
+  html[data-theme="clean"] .sheet tr.sub small.ok {color:var(--green)}
+  html[data-theme="clean"] .sheet tr.sub small.no {color:var(--red)}
+  html[data-theme="clean"] .sheet tr.sum td {font-family:var(--ui);font-weight:600;font-size:17px}
+  html[data-theme="clean"] .sheet tr.sum.first td {border-top:1px solid var(--sep)}
+  html[data-theme="clean"] .sheet tr.sum td.plus {color:var(--green)}
+  html[data-theme="clean"] .total span {color:var(--label2)}
+  html[data-theme="clean"] .total b {font-family:var(--ui);font-weight:700;font-size:36px;color:var(--label)}
+  html[data-theme="clean"] .botbox .bt {color:var(--label2);font-weight:600}
+  html[data-theme="clean"] .botbox .bdie svg {filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+  html[data-theme="clean"] .tile b {font-family:var(--ui);font-weight:700;font-size:34px}
+  html[data-theme="clean"] .tile span {color:var(--label2);font-weight:500}
+  html[data-theme="clean"] .tiles.m .tile b {font-size:26px}
+  html[data-theme="clean"] .vs .sc,
+html[data-theme="clean"] .vs .money {font-family:var(--ui);font-weight:700}
+  html[data-theme="clean"] .bar3 {background:var(--fill)}
+  html[data-theme="clean"] .bar3 .w {background:var(--green)}
+  html[data-theme="clean"] .bar3 .d {background:rgba(120,120,128,.35)}
+  html[data-theme="clean"] .bar3 .l {background:var(--red)}
+  html[data-theme="clean"] .vs .pay,
+html[data-theme="clean"] .pks button {background:var(--fill);color:var(--blue);border:0;box-shadow:none;font-weight:600}
+  html[data-theme="clean"] .pks button.on {background:var(--blue);color:#fff;box-shadow:none}
+  html[data-theme="clean"] .stake h3,
+html[data-theme="clean"] .settle h3 {font-family:var(--ui);font-weight:700}
+  html[data-theme="clean"] .stake .step button {background:var(--fill);color:var(--blue);border:0;box-shadow:none}
+  html[data-theme="clean"] .stake .step button:active {transform:none;opacity:.6;box-shadow:none}
+  html[data-theme="clean"] .stake .amt {font-family:var(--ui);font-weight:700;color:var(--label)}
+  html[data-theme="clean"] .stake .chips button {background:var(--fill);color:var(--label);border:0;box-shadow:none}
+  html[data-theme="clean"] .stake .chips button.on {background:var(--blue);color:#fff;border:0;box-shadow:none}
+  html[data-theme="clean"] .stake .show {font-family:var(--ui);font-weight:700;color:var(--blue)}
+  html[data-theme="clean"] .srow {border-bottom:1px solid var(--sep)}
+  html[data-theme="clean"] .money {font-family:var(--ui);font-weight:700}
+  html[data-theme="clean"] .money.plus {color:var(--green)}
+  html[data-theme="clean"] .money.minus {color:var(--red)}
+  html[data-theme="clean"] .seg,
+html[data-theme="clean"] .stake .seg {background:var(--fill)}
+  html[data-theme="clean"] .seg button,
+html[data-theme="clean"] .stake .seg button {color:var(--label);font-weight:600}
+  html[data-theme="clean"] .seg button.on {background:var(--card);color:var(--label);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+  html[data-theme="clean"] .team > b {font-family:var(--ui);font-weight:700;font-size:15px}
+  html[data-theme="clean"] .mem {background:var(--fill);border:2px solid transparent;box-shadow:none;color:var(--label)}
+  html[data-theme="clean"] .mem.sel {background:rgba(0,122,255,.14);border-color:var(--blue)}
+  html[data-theme="clean"] .slot {background:transparent;border:1.5px dashed var(--sep);color:var(--label2)}
+  html[data-theme="clean"] .zb {font-family:var(--ui);font-weight:600;font-size:17px;color:var(--blue);background-color:var(--card);background-image:none;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);transform:none !important;clip-path:none;padding:15px 16px}
+  html[data-theme="clean"] .zb:active {opacity:.6}
+  html[data-theme="clean"] .zb.sm {font-size:15px;padding:12px 6px}
+  html[data-theme="clean"] .zb.hot {background:var(--blue);color:#fff;font-family:var(--ui);font-weight:700;font-size:20px;padding:18px;margin:6px 0 8px;box-shadow:none}
+  html[data-theme="clean"] #scrim {background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  html[data-theme="clean"] #picker {width:100%;max-width:480px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;background-image:none;background-color:var(--card);color:var(--label);box-shadow:0 -10px 40px rgba(0,0,0,.2);transform:none;clip-path:none}
+  html[data-theme="clean"] #picker h3 {font-family:var(--ui);font-weight:700;font-size:26px;color:var(--label)}
+  html[data-theme="clean"] #picker .sub,
+html[data-theme="clean"] #picker .grp {color:var(--label2);font-weight:500}
+  html[data-theme="clean"] #picker .head svg.die {filter:none}
+  html[data-theme="clean"] .opt,
+html[data-theme="clean"] .opt.strike {background-color:var(--fill);background-image:none;border-radius:14px;box-shadow:none;color:var(--label);clip-path:none}
+  html[data-theme="clean"] .opt:active,
+html[data-theme="clean"] .opts .opt:active {transform:scale(.97);opacity:.7;box-shadow:none}
+  html[data-theme="clean"] .opt .v {font-family:var(--ui);font-weight:600;font-size:22px;color:var(--label)}
+  html[data-theme="clean"] .opt .p {color:var(--label2);font-weight:500}
+  html[data-theme="clean"] .opt.strike .v,
+html[data-theme="clean"] .opt.strike .p,
+html[data-theme="clean"] .opts.one .opt.strike .p {color:var(--red)}
+  html[data-theme="clean"] .opts.one .opt .v {font-size:17px}
+  html[data-theme="clean"] .opts.one .opt .p {font-family:var(--ui);font-weight:500;font-size:15px;color:var(--label2)}
+  html[data-theme="clean"] .opt.face .p {font-family:var(--ui);font-weight:600;font-size:16px;color:var(--label)}
+  html[data-theme="clean"] #picker .zb.cancel {background:var(--fill);color:var(--blue);box-shadow:none;border-radius:14px}
+  html[data-theme="clean"] .winin .sc {font-family:var(--ui);font-weight:600;color:var(--orange)}
+  html[data-theme="clean"] .pod .bar {background-image:linear-gradient(var(--b1),var(--b2));box-shadow:none;font-family:var(--ui);color:#1c1c1e;border-radius:12px 12px 0 0}
+  html[data-theme="clean"] .pod .bar b {font-weight:700}
+  html[data-theme="clean"] .pod.p1 .bar {--b1:#ffd60a;--b2:#ffcc00}
+  html[data-theme="clean"] .pod.p2 .bar {--b1:#ececf1;--b2:#d1d1d6}
+  html[data-theme="clean"] .pod.p3 .bar {--b1:#e9b98a;--b2:#d9a066}
+  html[data-theme="clean"] .rest li {border-bottom:1px solid var(--sep)}
+  html[data-theme="clean"] .rest li b {font-family:var(--ui);font-weight:700}
+  html[data-theme="clean"] .crown {filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
 </style>
-</head>
+<script>try{var t=localStorage.getItem("wuerfel_theme");if(t==="clean"||t==="light"||t==="dark"){document.documentElement.dataset.theme="clean";document.documentElement.dataset.scheme=t==="dark"?"dark":"light"}}catch(e){}</script>
 <body>
 <div id="mat" class="matbg"><div class="matn"></div></div>
 <div class="wrap" id="app"></div>
@@ -433,7 +646,26 @@ const ROWS = ['1','2','3','4','5','6','Str','Fu','Po','Gr'];
 const ROWNAMES = ['Einser','Zweier','Dreier','Vierer','Fünfer','Sechser','Straße','Full House','Poker','Grande'];
 const COLNAMES = ['von oben nach unten','von unten nach oben','freie Reihenfolge','serviert, nur mit dem 1. Wurf'];
 const BASE = [20, 30, 40, 50];
-const COLORS = ['#b9342a','#c98a1e','#2f7f7a','#3b5ba5','#c4632a','#7a3b6b','#5a7a2a','#8b5a3c','#d1556e','#2d8fb3'];
+const COLORS_CLASSIC = ['#b9342a','#c98a1e','#2f7f7a','#3b5ba5','#c4632a','#7a3b6b','#5a7a2a','#8b5a3c','#d1556e','#2d8fb3'];
+const COLORS_CLEAN = ['#ff3b30','#ff9500','#34c759','#007aff','#af52de','#ff2d55','#5ac8fa','#a2845e','#30b0c7','#5856d6'];
+const COLORS = [...COLORS_CLASSIC];
+
+// Design: 'classic' (Holz, Kork, Zettel) oder 'clean' (schlicht, Apple-Look). Nur die Optik, Statistik und Spielstände bleiben unberührt.
+const THEME_KEY = 'wuerfel_theme';
+const getTheme = () => { try { const t = localStorage.getItem(THEME_KEY); return t === 'dark' ? 'dark' : (t === 'light' || t === 'clean') ? 'light' : 'classic'; } catch { return 'classic'; } };
+const isClean = () => document.documentElement.dataset.theme === 'clean';
+function applyTheme(t) {
+  const clean = t !== 'classic';
+  document.documentElement.dataset.theme = clean ? 'clean' : 'classic';
+  document.documentElement.dataset.scheme = t === 'dark' ? 'dark' : 'light';
+  COLORS.splice(0, COLORS.length, ...(clean ? COLORS_CLEAN : COLORS_CLASSIC));
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = clean ? (t === 'dark' ? '#000000' : '#f2f2f7') : '#174432';
+  const sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (sb) sb.content = t === 'dark' ? 'black' : clean ? 'default' : 'black-translucent';
+}
+function setTheme(t) { try { localStorage.setItem(THEME_KEY, t); } catch {} applyTheme(t); }
+applyTheme(getTheme());
 const PIPS = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
 
 const $ = id => document.getElementById(id);
@@ -441,7 +673,12 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 
 // Würfel und Plättchen als SVG: Holz-Optik mit sichtbarer Kante (die Eins ist rot)
 const TONES = { i: { f: '#f2e9d1', e: '#b5a581', s: 'rgba(120,100,60,.3)' }, t: { f: '#cfa772', e: '#8a6840', s: 'rgba(80,50,20,.32)' } };
+const TONES_CLEAN = { i: { f: '#ffffff', e: '#d1d1d6' }, t: { f: '#ececf1', e: '#c7c7cc' } };
 function tile(inner, tone = 'i', n = 0) {
+  if (isClean()) {
+    const c = TONES_CLEAN[tone];
+    return `<svg class="die" viewBox="0 0 100 108" aria-hidden="true"><rect x="2" y="10" width="96" height="94" rx="24" fill="${c.e}"/><rect x="3" y="3" width="94" height="92" rx="24" fill="${c.f}" stroke="${c.e}" stroke-width="2"/>${inner}</svg>`;
+  }
   const c = TONES[tone];
   let sp = '';
   for (let k = 0; k < 9; k++) {
@@ -453,11 +690,13 @@ function tile(inner, tone = 'i', n = 0) {
 function die(n, tone = 'i') {
   const pips = PIPS[n].map(i => {
     const x = 25 + (i % 3) * 25, y = 24 + Math.floor(i / 3) * 25;
-    return `<circle cx="${x}" cy="${y}" r="${n === 1 ? 13 : 9}" fill="${n === 1 ? '#c0392b' : '#3a2619'}"/>`;
+    return `<circle cx="${x}" cy="${y}" r="${n === 1 ? 13 : 9}" fill="${isClean() ? (n === 1 ? '#ff3b30' : '#1c1c1e') : (n === 1 ? '#c0392b' : '#3a2619')}"/>`;
   }).join('');
   return tile(pips, tone, n);
 }
-const tag = (t, tone = 't') => tile(`<text x="50" y="63" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="40" fill="#3a2619">${t}</text>`, tone, 7);
+const tag = (t, tone = 't') => tile(isClean()
+  ? `<text x="50" y="62" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif" font-weight="700" font-size="42" fill="#1c1c1e">${t}</text>`
+  : `<text x="50" y="63" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="40" fill="#3a2619">${t}</text>`, tone, 7);
 
 // Überschriften aus Holzbuchstaben (abwechselnd hell, dunkel und golden)
 const WOODC = ['t', 'i', 't', 'g', 'i', 't', 'i'];
@@ -561,9 +800,9 @@ function canPlace(card, col, row) {
   return true;
 }
 
-const logo = `<div class="logo">${die(5, 't')}<span class="wood" role="img" aria-label="Würfeln">${wood('Würfeln')}</span></div>`;
+const logoHtml = () => `<div class="logo">${die(5, 't')}<span class="wood" role="img" aria-label="Würfeln">${wood('Würfeln')}</span></div>`;
 const STAT_BTN = `<button class="statbtn" data-stats><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20V14"/></svg><span class="lbl">Statistik</span></button>`;
-const topbar = () => `<div class="top">${logo}<div class="rt">${STAT_BTN}${S ? `<div class="code" title="Raumcode">${esc(S.room)}</div>` : ''}</div></div>${dropped && !solo ? '<div class="banner">Verbindung weg. Ich versuche es neu …</div>' : ''}`;
+const topbar = () => `<div class="top">${logoHtml()}<div class="rt">${STAT_BTN}${S ? `<div class="code" title="Raumcode">${esc(S.room)}</div>` : ''}</div></div>${dropped && !solo ? '<div class="banner">Verbindung weg. Ich versuche es neu …</div>' : ''}`;
 
 function render() {
   const app = $('app');
@@ -578,6 +817,7 @@ function renderEntry(app) {
   const saved = getName();
   app.innerHTML = `
     <div class="hero">
+      <button class="gear" id="gear" aria-label="Design wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <div class="dice-row">${[1,5,3,6,2].map((n, i) => die(n, i % 2 ? 't' : 'i')).join('')}</div>
       <h1 class="wood" aria-label="Würfeln">${wood('Würfeln')}</h1>
       ${joining ? '<p>Du setzt dich gleich an den Tisch.</p>' : ''}
@@ -605,6 +845,7 @@ function renderEntry(app) {
   $('name').onkeydown = e => { if (e.key === 'Enter') go(); };
   const sb = $('solo');
   if (sb) sb.onclick = openBotPicker;
+  $('gear').onclick = openThemePicker;
   const back = $('back');
   if (back) back.onclick = () => { roomCode = ''; error = ''; history.replaceState(null, '', location.pathname); renderEntry(app); startList(); };
   if (!joining) fillRooms();
@@ -1291,6 +1532,34 @@ function botPanel() {
   return `<div class="botbox"><div class="bt">${esc(text)}</div><div class="bd">${dice}</div></div>`;
 }
 
+function openThemePicker() {
+  const cur = getTheme();
+  const p = $('picker');
+  const pv = {
+    classic: '<i class="tpv" style="background:#1f5a46"><b style="background:#f8f3e2;box-shadow:0 2px 0 #cda26c"></b></i>',
+    light: '<i class="tpv" style="background:#f2f2f7;border:1px solid rgba(60,60,67,.18)"><b style="background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></b></i>',
+    dark: '<i class="tpv" style="background:#000;border:1px solid rgba(255,255,255,.2)"><b style="background:#1c1c1e;box-shadow:0 0 0 1px rgba(255,255,255,.12)"></b></i>'
+  };
+  const row = (id, name) => `<button class="opt" data-th="${id}"><span class="tp">${pv[id]}<span><span class="v">${name}</span></span></span><span class="p">${cur === id ? 'Aktiv' : ''}</span></button>`;
+  p.innerHTML = `<i class="tape"></i><div class="head">${die(5)}<div><h3>Design</h3></div></div>
+    <p class="sub">Spiele und Statistik bleiben gleich.</p>
+    <div class="opts one">
+      ${row('classic', 'Klassik')}
+      ${row('light', 'Light')}
+      ${row('dark', 'Dark')}
+    </div>
+    <button class="zb cancel" id="cancel">Schließen</button>`;
+  p.querySelectorAll('[data-th]').forEach(b => b.onclick = () => {
+    const name = $('name') ? $('name').value : '';
+    const pub = $('pub') ? $('pub').checked : false;
+    setTheme(b.dataset.th);
+    closePicker();
+    if (!S) { renderEntry($('app')); if ($('name')) $('name').value = name; if ($('pub')) $('pub').checked = pub; }
+  });
+  $('cancel').onclick = closePicker;
+  $('scrim').classList.add('show');
+}
+
 function openBotPicker() {
   const p = $('picker');
   p.innerHTML = `<i class="tape"></i><div class="head">${die(6)}<div><h3>Gegen den Bot</h3></div></div>
@@ -1311,12 +1580,14 @@ let rainOn = false;
 function drawDie(ctx, x, y, s, n, rot) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
   const tan = Math.abs(n * 7 + Math.round(s)) % 2 === 0;
-  ctx.fillStyle = tan ? '#cfa772' : '#f2e9d1'; ctx.strokeStyle = tan ? '#8a6840' : '#b5a581'; ctx.lineWidth = s * .05;
+  const cl = isClean();
+  ctx.fillStyle = cl ? '#ffffff' : tan ? '#cfa772' : '#f2e9d1'; ctx.strokeStyle = cl ? '#d1d1d6' : tan ? '#8a6840' : '#b5a581'; ctx.lineWidth = s * .05;
+  if (cl) { ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = s * .3; ctx.shadowOffsetY = s * .08; }
   const r = s * .2, h = s / 2;
   ctx.beginPath(); ctx.moveTo(-h + r, -h);
   ctx.arcTo(h, -h, h, h, r); ctx.arcTo(h, h, -h, h, r); ctx.arcTo(-h, h, -h, -h, r); ctx.arcTo(-h, -h, h, -h, r);
-  ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = n === 1 ? '#c0392b' : '#3a2619';
+  ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.stroke();
+  ctx.fillStyle = cl ? (n === 1 ? '#ff3b30' : '#1c1c1e') : (n === 1 ? '#c0392b' : '#3a2619');
   PIPS[n].forEach(i => {
     ctx.beginPath(); ctx.arc(-s * .25 + (i % 3) * s * .25, -s * .25 + Math.floor(i / 3) * s * .25, s * (n === 1 ? .13 : .09), 0, 7); ctx.fill();
   });
